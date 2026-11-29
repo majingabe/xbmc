@@ -13,6 +13,7 @@
 #include <conio.h>
 #else
 #include <sys/utsname.h>
+#include <unistd.h>
 #endif
 #include "CompileInfo.h"
 #include "ServiceBroker.h"
@@ -700,6 +701,8 @@ std::string CSysInfo::GetOsName(bool emptyIfUnknown /* = false*/)
       osName = "Android";
 #elif defined(TARGET_WEBOS)
     osName = "webOS";
+#elif defined(TARGET_SWITCH)
+    osName = "Horizon OS";
 #elif defined(TARGET_WASM)
     osName = KODI::PLATFORM::WASM::CWasmWebApis::GetDeviceInfo().osName;
 #elif defined(TARGET_LINUX)
@@ -834,6 +837,8 @@ std::string CSysInfo::GetOsPrettyNameWithVersion(void)
 #elif defined(TARGET_ANDROID)
   osNameVer =
       GetOsName() + " " + GetOsVersion() + " API level " + std::to_string(CJNIBuild::SDK_INT);
+#elif defined(TARGET_SWITCH)
+  osNameVer = (access("/atmosphere", F_OK) == 0) ? "Atmosphère on Horizon" : "Horizon OS";
 #elif defined(TARGET_WASM)
   if (!GetOsName(true).empty())
     osNameVer = GetOsName() + " " + GetOsVersion();
